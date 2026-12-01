@@ -17,7 +17,6 @@ interface Message {
 export default function AIAssistantBuddy({ onOpenConsultation }: AIAssistantBuddyProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
   const [dockSide, setDockSide] = useState<"right" | "left">("right");
   const [contextMessage, setContextMessage] = useState("Hi! I'm Buddy, your Bizenra AI Advisor. How can I assist your enterprise today?");
   const [activeSection, setActiveSection] = useState<string>("top");
@@ -150,9 +149,9 @@ export default function AIAssistantBuddy({ onOpenConsultation }: AIAssistantBudd
           dockSide === "right" ? "items-end" : "items-start"
         } select-none transition-all duration-300`}
       >
-        {/* Full Chat Dialog */}
-        {isOpen && !isMinimized && (
-          <div className="w-[92vw] sm:w-[380px] max-h-[82vh] h-[520px] rounded-2xl bg-[#030e07]/95 border border-[#1b4b32] shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl flex flex-col overflow-hidden mb-3.5 animate-in fade-in slide-in-from-bottom-4 duration-200">
+        {/* Full Chat Dialog (replaces floating pill so only one Buddy shows at a time) */}
+        {isOpen ? (
+          <div className="w-[92vw] sm:w-[380px] max-h-[82vh] h-[520px] rounded-2xl bg-[#030e07]/95 border border-[#1b4b32] shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
             {/* Header */}
             <div className="px-4 py-3.5 bg-gradient-to-r from-[#04190e] via-[#082817] to-[#04190e] border-b border-[#1b4b32] flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -193,23 +192,15 @@ export default function AIAssistantBuddy({ onOpenConsultation }: AIAssistantBudd
                   type="button"
                   onClick={() => setDockSide(dockSide === "right" ? "left" : "right")}
                   title={`Dock to ${dockSide === "right" ? "left" : "right"}`}
-                  className="p-1 rounded hover:text-[#FAF7F0] hover:bg-[#0c2a1c] transition-colors text-xs"
+                  className="cursor-pointer p-1 rounded hover:text-[#FAF7F0] hover:bg-[#0c2a1c] transition-colors text-xs"
                 >
                   {dockSide === "right" ? "◧" : "◨"}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setIsMinimized(true)}
-                  title="Minimize"
-                  className="p-1 rounded hover:text-[#FAF7F0] hover:bg-[#0c2a1c] transition-colors text-xs"
-                >
-                  –
-                </button>
-                <button
-                  type="button"
                   onClick={() => setIsOpen(false)}
                   title="Close"
-                  className="p-1 rounded hover:text-[#FAF7F0] hover:bg-[#0c2a1c] transition-colors text-xs"
+                  className="cursor-pointer p-1 rounded hover:text-[#FAF7F0] hover:bg-[#0c2a1c] transition-colors text-xs"
                 >
                   ✕
                 </button>
@@ -314,98 +305,45 @@ export default function AIAssistantBuddy({ onOpenConsultation }: AIAssistantBudd
               </form>
             </div>
           </div>
-        )}
-
-        {/* Minimized Peek Bubble */}
-        {!isOpen && (
-          <div
-            className={`max-w-[280px] sm:max-w-[320px] mb-2.5 rounded-xl bg-[#04150c]/95 border border-[#1c4e34] p-3 shadow-[0_12px_36px_rgba(0,0,0,0.7)] backdrop-blur-md flex items-start gap-2.5 animate-in fade-in slide-in-from-bottom-2 ${
-              dockSide === "right" ? "origin-bottom-right" : "origin-bottom-left"
-            }`}
+        ) : (
+          /* Single Floating Mascot Trigger Pill */
+          <button
+            type="button"
+            onClick={() => setIsOpen(true)}
+            title={contextMessage}
+            className="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-[#04170E]/95 border border-[#1b4b32] shadow-[0_8px_30px_rgba(0,0,0,0.7)] backdrop-blur-md hover:border-[#E8C87A]/50 hover:bg-[#072417] transition-all duration-200 cursor-pointer"
+            aria-label="Open Bizenra AI Advisor"
           >
-            <div className="w-7 h-7 rounded-lg bg-[#072517] border border-[#1c5537] flex items-center justify-center shrink-0 text-[#E8C87A] mt-0.5">
-              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
+            {/* Animated Mascot Head */}
+            <div className="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#0c3922] to-[#04180e] border border-[#23603f] flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
+              <svg
+                className="w-4 h-4 text-[#E8C87A]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={1.8}
+              >
                 <rect x="4" y="6" width="16" height="13" rx="3" />
                 <circle cx="9" cy="11" r="1.5" fill="currentColor" />
                 <circle cx="15" cy="11" r="1.5" fill="currentColor" />
+                <path strokeLinecap="round" d="M12 3v3" />
               </svg>
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#10b981] animate-ping opacity-75" />
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#10b981]" />
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono tracking-wider text-[#E8C87A] uppercase font-semibold">
-                  BUDDY &bull; AI ADVISOR
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setIsMinimized(true)}
-                  className="text-[#6C8E7D] hover:text-[#FAF7F0] text-xs leading-none p-0.5"
-                  aria-label="Dismiss message"
-                >
-                  ✕
-                </button>
-              </div>
-              <p className="text-[11.5px] text-[#D8E6DE] font-light leading-snug mt-1 line-clamp-2">
-                {contextMessage}
-              </p>
-              <div className="mt-2 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(true)}
-                  className="text-[10px] font-semibold text-[#041209] bg-[#E8C87A] hover:bg-[#F3DA96] px-2 py-0.5 rounded transition-colors"
-                >
-                  Ask Buddy &rarr;
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenConsultation}
-                  className="text-[10px] font-medium text-[#A3C8B3] hover:text-[#FAF7F0] transition-colors"
-                >
-                  Book Session
-                </button>
-              </div>
+
+            <div className="flex flex-col text-left pr-1">
+              <span className="text-xs font-semibold text-[#FAF7F0] group-hover:text-[#E8C87A] transition-colors leading-tight">
+                {isCaseHistories ? "Bizenra Buddy" : "Buddy"}
+              </span>
+              <span className="text-[9.5px] font-mono text-[#769C87] tracking-wider uppercase leading-none mt-0.5">
+                AI Advisor
+              </span>
             </div>
-          </div>
+
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E8C87A] ml-0.5" />
+          </button>
         )}
-
-        {/* Floating Mascot Trigger Pill / Button */}
-        <button
-          type="button"
-          onClick={() => {
-            setIsOpen(!isOpen);
-            setIsMinimized(false);
-          }}
-          className="group flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-[#04170E]/95 border border-[#1b4b32] shadow-[0_8px_30px_rgba(0,0,0,0.7)] backdrop-blur-md hover:border-[#E8C87A]/50 hover:bg-[#072417] transition-all duration-200 cursor-pointer"
-          aria-label="Toggle Bizenra AI Advisor"
-        >
-          {/* Animated Mascot Head */}
-          <div className="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#0c3922] to-[#04180e] border border-[#23603f] flex items-center justify-center shrink-0 shadow-inner group-hover:scale-105 transition-transform">
-            <svg
-              className="w-4 h-4 text-[#E8C87A]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.8}
-            >
-              <rect x="4" y="6" width="16" height="13" rx="3" />
-              <circle cx="9" cy="11" r="1.5" fill="currentColor" />
-              <circle cx="15" cy="11" r="1.5" fill="currentColor" />
-              <path strokeLinecap="round" d="M12 3v3" />
-            </svg>
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#10b981] animate-ping opacity-75" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#10b981]" />
-          </div>
-
-          <div className="flex flex-col text-left pr-1">
-            <span className="text-xs font-semibold text-[#FAF7F0] group-hover:text-[#E8C87A] transition-colors leading-tight">
-              {isCaseHistories ? "Bizenra Buddy" : "Advisory Buddy"}
-            </span>
-            <span className="text-[9.5px] font-mono text-[#769C87] tracking-wider uppercase leading-none mt-0.5">
-              {isOpen ? "Close Advisor" : "Interactive AI"}
-            </span>
-          </div>
-
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E8C87A] ml-0.5" />
-        </button>
       </div>
     </>
   );

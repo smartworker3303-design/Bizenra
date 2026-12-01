@@ -108,10 +108,10 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               <p>Institutional Engagements &amp; Inquiries</p>
               <p>
                 <a
-                  href="mailto:inquiries@bizenra.com"
+                  href="mailto:info@bizenra.com"
                   className="text-[#E8C87A] hover:underline"
                 >
-                  inquiries@bizenra.com
+                  info@bizenra.com
                 </a>
               </p>
             </div>

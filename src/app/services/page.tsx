@@ -62,6 +62,7 @@ export default function ServicesPage() {
   const [intakeEmail, setIntakeEmail] = useState("");
   const [intakeCompany, setIntakeCompany] = useState("");
   const [intakeFocus, setIntakeFocus] = useState("Business Operations & SOP Standardization");
+  const [intakeOtherReason, setIntakeOtherReason] = useState("");
   const [intakeContext, setIntakeContext] = useState("");
   const [intakeSubmitted, setIntakeSubmitted] = useState(false);
 
@@ -1436,18 +1437,50 @@ export default function ServicesPage() {
                             <option value="Business Systems & Software Integration">
                               Business Systems &amp; Software Integration
                             </option>
+                            <option value="Growth & Capital Strategy">
+                              Growth &amp; Capital Strategy
+                            </option>
+                            <option value="HR & People Governance">
+                              HR &amp; People Governance
+                            </option>
+                            <option value="Other — Custom Inquiry / Explain Below">
+                              Other — Custom Inquiry / Explain Below
+                            </option>
                           </select>
                         </div>
                       </div>
 
+                      {intakeFocus === "Other — Custom Inquiry / Explain Below" && (
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#E8C87A] mb-1.5">
+                            SPECIFY YOUR REASON / TOPIC *
+                          </label>
+                          <input
+                            required
+                            type="text"
+                            placeholder="e.g., Partnership, custom review, or general question"
+                            value={intakeOtherReason}
+                            onChange={(e) => setIntakeOtherReason(e.target.value)}
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#05170F] border border-[#E8C87A]/60 text-xs sm:text-[13px] text-[#FAF7F0] placeholder-[#436453] focus:outline-none focus:border-[#E8C87A] transition-colors"
+                          />
+                        </div>
+                      )}
+
                       {/* Row 3: Context / Friction */}
                       <div>
                         <label className="block text-[10px] uppercase tracking-wider font-semibold text-[#6C8E7D] mb-1.5">
-                          CURRENT FRICTION POINTS / CONTEXT
+                          {intakeFocus === "Other — Custom Inquiry / Explain Below"
+                            ? "EXPLAIN YOUR QUERY / INQUIRY DETAILS *"
+                            : "CURRENT FRICTION POINTS / CONTEXT"}
                         </label>
                         <textarea
+                          required={intakeFocus === "Other — Custom Inquiry / Explain Below"}
                           rows={3}
-                          placeholder="Briefly describe current operational bottlenecks, reporting delays, or systemic hurdles..."
+                          placeholder={
+                            intakeFocus === "Other — Custom Inquiry / Explain Below"
+                              ? "Please explain your query or anything else you have in mind..."
+                              : "Briefly describe current operational bottlenecks, reporting delays, or systemic hurdles..."
+                          }
                           value={intakeContext}
                           onChange={(e) => setIntakeContext(e.target.value)}
                           className="w-full px-3.5 py-2.5 rounded-lg bg-[#05170F] border border-[#153B28] text-xs sm:text-[13px] text-[#FAF7F0] placeholder-[#436453] focus:outline-none focus:border-[#E8C87A] transition-colors resize-none"

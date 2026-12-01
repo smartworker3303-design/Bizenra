@@ -19,7 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Bizenra Advisory — Smarter Systems. Stronger Businesses.",
+  title: "Bizenra",
   description:
     "Bizenra helps businesses improve operations, strengthen financial visibility, build the right systems, and pursue sustainable growth with practical, tailored solutions.",
   metadataBase: new URL("https://bizenra.com"),
@@ -37,11 +37,11 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "Bizenra Advisory — Smarter Systems. Stronger Businesses.",
+    title: "Bizenra",
     description:
       "Verified executive advisory, controllership, and operational architecture executed under strict enterprise standards across high-growth ventures.",
     url: "https://bizenra.com",
-    siteName: "Bizenra Advisory",
+    siteName: "Bizenra",
     type: "website",
   },
 };

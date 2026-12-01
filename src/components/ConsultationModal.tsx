@@ -15,8 +15,11 @@ export default function ConsultationModal({ isOpen, onClose, initialService }: C
     email: "",
     company: "",
     service: initialService || "1. Business Operations Architecture",
+    otherReason: "",
     message: "",
   });
+
+  const isOtherSelected = formData.service === "Other — Custom Inquiry / Explain Below";
 
   useEffect(() => {
     if (initialService) {
@@ -144,15 +147,39 @@ export default function ConsultationModal({ isOpen, onClose, initialService }: C
                   <option value="3. FP&A Architecture & Modeling">3. FP&amp;A Architecture &amp; Modeling</option>
                   <option value="4. Accounting Advisory & Controllership">4. Accounting Advisory &amp; Controllership</option>
                   <option value="5. Business Systems & Software Integration">5. Business Systems &amp; Software Integration</option>
+                  <option value="6. Growth & Capital Strategy">6. Growth &amp; Capital Strategy</option>
+                  <option value="7. HR & People Governance">7. HR &amp; People Governance</option>
                   <option value="Diagnostic Mandate Scope Request">Diagnostic Mandate Scope Request</option>
+                  <option value="Other — Custom Inquiry / Explain Below">Other — Custom Inquiry / Explain Below</option>
                 </select>
               </div>
 
+              {isOtherSelected && (
+                <div>
+                  <label className="block text-[#E8C87A] font-medium mb-1.5">Specify Your Reason / Inquiry Topic *</label>
+                  <input
+                    required
+                    type="text"
+                    placeholder="e.g., Partnership, general advisory question, or custom mandate..."
+                    value={formData.otherReason}
+                    onChange={(e) => setFormData({ ...formData, otherReason: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#082015] border border-[#E8C87A]/60 text-[#FAF7F0] placeholder-[#537361] focus:outline-none focus:border-[#E8C87A] transition-colors"
+                  />
+                </div>
+              )}
+
               <div>
-                <label className="block text-[#A2BEAF] font-medium mb-1.5">Mandate Brief / Scope</label>
+                <label className="block text-[#A2BEAF] font-medium mb-1.5">
+                  {isOtherSelected ? "Explain Your Query *" : "Mandate Brief / Scope"}
+                </label>
                 <textarea
+                  required={isOtherSelected}
                   rows={3}
-                  placeholder="Outline key operational bottlenecks, reporting variances, or strategic goals..."
+                  placeholder={
+                    isOtherSelected
+                      ? "Please explain your question, objective, or anything else on your mind..."
+                      : "Outline key operational bottlenecks, reporting variances, or strategic goals..."
+                  }
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-lg bg-[#082015] border border-[#19442F] text-[#FAF7F0] placeholder-[#537361] focus:outline-none focus:border-[#E8C87A] transition-colors resize-none"

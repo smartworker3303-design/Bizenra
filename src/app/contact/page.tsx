@@ -17,10 +17,13 @@ export default function ContactPage() {
     companyIndustry: "",
     teamScale: "",
     serviceInterest: "",
+    otherReason: "",
     challenge: "",
     sessionPreference: "Next 48 Hours",
     agreedNDA: false,
   });
+
+  const isOtherSelected = form.serviceInterest === "8. Other — Custom Inquiry / Explain Below";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -447,9 +450,21 @@ export default function ContactPage() {
                               {form.serviceInterest || <em className="text-[#516f60]">Not selected</em>}
                             </span>
                           </div>
+                          {isOtherSelected && (
+                            <div className="sm:col-span-2">
+                              <span className="text-[#7A9E8D] block uppercase tracking-wider text-[10px] mb-0.5">
+                                Custom Inquiry Topic / Reason
+                              </span>
+                              <span className="text-[#FAF7F0] font-medium">
+                                {form.otherReason || <em className="text-[#516f60]">Not specified yet</em>}
+                              </span>
+                            </div>
+                          )}
                           <div className="sm:col-span-2">
                             <span className="text-[#7A9E8D] block uppercase tracking-wider text-[10px] mb-0.5">
-                              Specific Challenge or Primary Objective
+                              {isOtherSelected
+                                ? "Detailed Query Explanation"
+                                : "Specific Challenge or Primary Objective"}
                             </span>
                             <span className="text-[#FAF7F0] font-light leading-relaxed">
                               {form.challenge || <em className="text-[#516f60]">No challenge description provided yet</em>}
@@ -657,7 +672,7 @@ export default function ContactPage() {
                             className="w-full px-3.5 py-2.5 rounded-lg bg-[#04120a] border border-[#153827] text-[#FAF7F0] text-sm focus:outline-none focus:border-[#C5A566] transition-colors appearance-none cursor-pointer pr-10"
                           >
                             <option value="" disabled className="bg-[#04120a] text-[#425d4f]">
-                              Select One of the 7 Practice Areas
+                              Select a Practice Area or Other Inquiry
                             </option>
                             <option value="1. Business Operations & Workflow Audits" className="bg-[#061810] text-[#FAF7F0]">
                               1. Business Operations &amp; Workflow Audits
@@ -680,6 +695,9 @@ export default function ContactPage() {
                             <option value="7. Turnkey Operational Stewardship & Fractional Ops" className="bg-[#061810] text-[#FAF7F0]">
                               7. Turnkey Operational Stewardship &amp; Fractional Ops
                             </option>
+                            <option value="8. Other — Custom Inquiry / Explain Below" className="bg-[#061810] text-[#E8C87A]">
+                              8. Other — Custom Inquiry / Explain Below
+                            </option>
                           </select>
                           <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#425d4f] pointer-events-none">
                             <svg
@@ -699,11 +717,33 @@ export default function ContactPage() {
                         </div>
                       </div>
 
-                      {/* Row 4: Specific Challenge or Primary Objective */}
+                      {/* Conditional Row for "Other" Inquiry Reason */}
+                      {isOtherSelected && (
+                        <div>
+                          <label className="block text-xs font-medium text-[#E8C87A] mb-1.5">
+                            Specify Your Reason or Topic <span className="text-red-400">*</span>
+                          </label>
+                          <input
+                            required
+                            type="text"
+                            value={form.otherReason}
+                            onChange={(e) =>
+                              setForm({ ...form, otherReason: e.target.value })
+                            }
+                            placeholder="e.g., Partnership proposal, cross-border structuring, media inquiry, or custom question"
+                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#04120a] border border-[#C5A566]/60 text-[#FAF7F0] text-sm placeholder-[#425d4f] focus:outline-none focus:border-[#E8C87A] transition-colors"
+                          />
+                        </div>
+                      )}
+
+                      {/* Row 4: Specific Challenge or Primary Objective / Custom Query Explanation */}
                       <div>
                         <div className="flex items-center justify-between mb-1.5">
                           <label className="block text-xs font-medium text-[#FAF7F0]">
-                            Specific Challenge or Primary Objective <span className="text-red-400">*</span>
+                            {isOtherSelected
+                              ? "Explain Your Query or Request"
+                              : "Specific Challenge or Primary Objective"}{" "}
+                            <span className="text-red-400">*</span>
                           </label>
                           <span className="text-xs text-[#7A9E8D] italic">
                             Keep it frank &amp; direct
@@ -716,7 +756,11 @@ export default function ContactPage() {
                           onChange={(e) =>
                             setForm({ ...form, challenge: e.target.value })
                           }
-                          placeholder="Describe the current operational friction: redundant manual reporting, misaligned inventory tracking, lack of forward-looking financial forecasting, or software sprawl..."
+                          placeholder={
+                            isOtherSelected
+                              ? "Please explain your query in detail or share anything else you have in mind so our team can assist you properly..."
+                              : "Describe the current operational friction: redundant manual reporting, misaligned inventory tracking, lack of forward-looking financial forecasting, or software sprawl..."
+                          }
                           className="w-full px-3.5 py-2.5 rounded-lg bg-[#04120a] border border-[#153827] text-[#FAF7F0] text-sm placeholder-[#425d4f] focus:outline-none focus:border-[#C5A566] transition-colors resize-none leading-relaxed"
                         />
                       </div>
