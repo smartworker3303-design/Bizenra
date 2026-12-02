@@ -99,13 +99,21 @@ export default function HowWeWorkSection() {
       const rect = gridEl.getBoundingClientRect();
       const vh = window.innerHeight || 800;
 
-      // Reversible scroll window:
-      // progress = 0 when scrolled up / before entering sweet spot (cards clustered/fanned together)
-      // progress = 1 when scrolled down into view (cards spread smoothly into their final grid slots)
-      const startY = vh * 0.94;
-      const endY = vh * 0.38;
-      const rawProgress = (startY - rect.top) / Math.max(1, startY - endY);
-      const clamped = Math.max(0, Math.min(1, rawProgress));
+      // Bidirectional three-phase scroll envelope:
+      // 1. Entering from below: cards spread from center deck -> grid slots as section enters view
+      // 2. Viewing plateau: cards remain cleanly in place while centered in the viewport
+      // 3. Exiting upward (scrolling further down): cards pull back together into the center deck
+      const enterStart = vh * 0.94;
+      const enterEnd = vh * 0.48;
+      const enterRaw = (enterStart - rect.top) / Math.max(1, enterStart - enterEnd);
+      const enterClamped = Math.max(0, Math.min(1, enterRaw));
+
+      const exitStart = vh * 0.56;
+      const exitEnd = vh * 0.08;
+      const exitRaw = (rect.bottom - exitEnd) / Math.max(1, exitStart - exitEnd);
+      const exitClamped = Math.max(0, Math.min(1, exitRaw));
+
+      const clamped = Math.min(enterClamped, exitClamped);
       // Smoothstep easing for natural bidirectional acceleration/deceleration
       const eased = clamped * clamped * (3 - 2 * clamped);
       const inv = 1 - eased;
